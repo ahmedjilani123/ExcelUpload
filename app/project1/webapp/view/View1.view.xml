@@ -1,0 +1,36 @@
+<mvc:View xmlns:u="sap.ui.unified" controllerName="project1.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    <Page id="page" title="{i18n>title}">
+    <content>
+   <!-- <u:FileUploader
+	id="fileUploaderAE"
+	name="excelFile"
+	buttonOnly="false"
+	buttonText="Choose Excel File"
+	fileType="xls,xlsx"
+	uploadOnChange="false"
+	sendXHR="true"
+	useMultipart="false"
+	sameFilenameAllowed="true"
+	 httpRequestMethod="Post"
+	change=".onUploadPress"
+	uploadComplete=".handleUploadComplete"
+	style="Emphasized"
+	placeholder="Choose Excel file..." />
+    <Button text="Save" press="OnSave"></Button> -->
+		<u:FileUploader
+			id="fileUploader"
+			name="myFileUpload"
+            fileType="xlsx, xls"
+    sendXHR="true"
+            useMultipart="false"
+			 httpRequestMethod="Put"
+			tooltip="Upload your file to the local server"
+			uploadComplete="handleUploadComplete" change="changeMeHandler"/>
+            	<Button
+			text="Upload File"
+			press="SaveUploadPress"/>
+    </content>
+    </Page>
+</mvc:View>

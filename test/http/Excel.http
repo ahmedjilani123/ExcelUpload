@@ -1,0 +1,40 @@
+@server=http://localhost:4004
+@username=alice
+@password=
+
+
+### files
+# @name files_GET
+GET {{server}}/odata/v4/excel/files(20340e74-305b-4c79-b5b8-e6a81695cd08)/content 
+Authorization: Basic {{username}}:{{password}}
+
+
+### files
+# @name files_POST
+PUT {{server}}/odata/v4/excel/files(55555555-5555-5555-5555-555555555555)/content
+Content-Type: multipart/mixed
+Authorization: Basic {{username}}:{{password}}
+
+
+< ../Book1.xlsx
+
+
+
+
+### files
+# @name files_POST
+POST {{server}}/odata/v4/excel/files
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "ID": "55555555-5555-5555-5555-555555555555",
+  "fileName": "Book1.xlsx"
+}
+
+
+### files
+# @name files_DELETE
+DELETE {{server}}/odata/v4/excel/files/undefined
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
